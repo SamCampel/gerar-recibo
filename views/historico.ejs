@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Histórico</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+    <nav class="navbar">
+        <a href=""></a>
+        <a href="/pdf/a">PDF to PDF/A</a>
+    </nav>
+
+    <div class="container">
+        <div class="card">
+
+            <h1>Histórico de Recibos</h1>
+
+            <hr>
+
+            <p class="section-label">Recibos emitidos</p>
+
+            <% recibos.forEach(recibo=> { %>
+
+                <div class="recibo">
+
+                    <div class="recibo-header">
+                        <div class="recibo-icon">🧾</div>
+                        <div>
+                            <div class="recibo-title">
+                                <%= recibo.cliente %>
+                            </div>
+                            <div class="recibo-meta">Recibo Nº <%= recibo.id %> · <%= recibo.data %>
+                            </div>
+                        </div>
+                    </div>
+
+                    <p>R$ <%= recibo.valor %>
+                    </p>
+
+                    <div class="recibo-actions">
+                        <a class="pdf-btn" href="/recibos/recibo-<%= recibo.id %>.pdf" target="_blank">
+                            📄 Baixar PDF
+                        </a>
+
+                        <a class="delete-btn" href="/deletar/<%= recibo.id %>"
+                            onclick="return confirm('Deseja excluir este recibo?')">
+                            Excluir
+                        </a>
+                    </div>
+
+                </div>
+
+                <% }) %>
+
+                    <a class="link" href="/">← Gerar novo recibo</a>
+
+        </div>
+    </div>
+
+</body>
+
+</html>
